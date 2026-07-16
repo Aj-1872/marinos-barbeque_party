@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marino's Barbeque Party — Subaru × JLR Cookout</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500;600&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --char: #17181A;
+    --char-2: #1F2123;
+    --ember: #1E6FD9;
+    --ember-hot: #5FA8FF;
+    --steel: #C7CBD1;
+    --steel-dim: #8A8F96;
+    --cream: #F4EFE6;
+    --line: rgba(199,203,209,0.18);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--char);
+    color:var(--cream);
+    font-family:'Work Sans', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+
+  /* ---------- Tire tread divider ---------- */
+  .tread{
+    height:10px;
+    width:100%;
+    background:repeating-linear-gradient(
+      115deg,
+      var(--ember) 0 3px,
+      transparent 3px 14px
+    );
+    opacity:0.85;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    padding:88px 24px 64px;
+    text-align:center;
+    overflow:hidden;
+    background:
+      radial-gradient(ellipse 700px 420px at 50% 18%, rgba(30,111,217,0.35), transparent 70%),
+      radial-gradient(ellipse 900px 500px at 50% 0%, rgba(95,168,255,0.12), transparent 60%),
+      var(--char);
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:48px 48px;
+    mask-image: radial-gradient(ellipse 900px 500px at 50% 10%, black, transparent 75%);
+    opacity:0.5;
+    pointer-events:none;
+  }
+  .eyebrow{
+    position:relative;
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:0.28em;
+    font-size:12px;
+    color:var(--ember-hot);
+    text-transform:uppercase;
+    margin-bottom:22px;
+  }
+  .eyebrow::before, .eyebrow::after{
+    content:"—";
+    color:var(--steel-dim);
+    margin:0 10px;
+  }
+  h1.title{
+    position:relative;
+    font-family:'Anton', sans-serif;
+    font-weight:400;
+    text-transform:uppercase;
+    font-size:clamp(44px, 9vw, 108px);
+    line-height:0.94;
+    letter-spacing:0.01em;
+    color:var(--cream);
+    text-shadow: 0 0 60px rgba(30,111,217,0.45);
+  }
+  h1.title span{
+    display:block;
+    color:var(--ember);
+    -webkit-text-stroke: 1.5px var(--ember-hot);
+  }
+  .hero-sub{
+    position:relative;
+    margin:26px auto 0;
+    max-width:520px;
+    color:var(--steel);
+    font-size:16px;
+    line-height:1.6;
+  }
+  .hero-hosts{
+    position:relative;
+    margin-top:36px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    letter-spacing:0.08em;
+    color:var(--steel-dim);
+    text-transform:uppercase;
+  }
+  .hero-hosts b{ color:var(--cream); font-weight:600; }
+
+  /* ---------- Sticker / spec sheet section ---------- */
+  .sticker-wrap{
+    padding:56px 20px 20px;
+    display:flex;
+    justify-content:center;
+  }
+  .sticker{
+    width:100%;
+    max-width:760px;
+    background:var(--char-2);
+    border:1px solid var(--line);
+    border-radius:2px;
+    position:relative;
+  }
+  .sticker-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 24px;
+    border-bottom:2px solid var(--ember);
+    font-family:'IBM Plex Mono', monospace;
+  }
+  .sticker-head .label{
+    font-size:11px;
+    letter-spacing:0.18em;
+    color:var(--steel-dim);
+    text-transform:uppercase;
+  }
+  .sticker-head .model{
+    font-size:13px;
+    color:var(--ember-hot);
+    letter-spacing:0.1em;
+  }
+  .spec-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    border-bottom:1px solid var(--line);
+  }
+  .spec-cell{
+    padding:22px 24px;
+    border-right:1px solid var(--line);
+  }
+  .spec-cell:last-child{border-right:none;}
+  .spec-cell .k{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--steel-dim);
+    margin-bottom:8px;
+  }
+  .spec-cell .v{
+    font-size:18px;
+    font-weight:600;
+    color:var(--cream);
+    line-height:1.3;
+  }
+  .spec-cell .v small{
+    display:block;
+    font-weight:400;
+    font-size:12.5px;
+    color:var(--steel);
+    margin-top:4px;
+  }
+
+  /* ---------- Menu (options list) ---------- */
+  .menu-block{
+    padding:24px 24px 8px;
+  }
+  .menu-block .k{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--steel-dim);
+    margin-bottom:14px;
+  }
+  .menu-list{
+    list-style:none;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px 28px;
+  }
+  .menu-list li{
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+    font-size:15px;
+    color:var(--cream);
+    padding-bottom:10px;
+    border-bottom:1px dashed var(--line);
+  }
+  .menu-list li::before{
+    content:"▸";
+    color:var(--ember);
+    font-size:12px;
+  }
+  .menu-note{
+    padding:18px 24px 26px;
+    font-size:13px;
+    color:var(--steel-dim);
+    font-style:italic;
+  }
+
+  /* ---------- Payment / RSVP ---------- */
+  .pay-wrap{
+    padding:20px 20px 90px;
+    display:flex;
+    justify-content:center;
+  }
+  .pay-card{
+    width:100%;
+    max-width:760px;
+    background:var(--char-2);
+    border:1px solid var(--line);
+    border-radius:2px;
+    display:grid;
+    grid-template-columns:1fr auto;
+    align-items:center;
+    gap:24px;
+    padding:28px 28px;
+  }
+  .pay-left .k{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--steel-dim);
+    margin-bottom:10px;
+  }
+  .pay-amount{
+    font-family:'Anton', sans-serif;
+    font-size:44px;
+    color:var(--ember-hot);
+    line-height:1;
+    margin-bottom:10px;
+  }
+  .pay-left p{
+    font-size:13.5px;
+    color:var(--steel);
+    line-height:1.6;
+    max-width:380px;
+  }
+  .pay-left .email{
+    display:inline-block;
+    margin-top:12px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    color:var(--cream);
+    background:rgba(30,111,217,0.12);
+    border:1px solid rgba(30,111,217,0.35);
+    padding:6px 10px;
+    border-radius:2px;
+  }
+  .qr-box{
+    background:var(--cream);
+    padding:12px;
+    border-radius:3px;
+    width:150px;
+    height:150px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .qr-box img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+  }
+
+  /* ---------- Footer ---------- */
+  footer{
+    text-align:center;
+    padding:40px 24px 60px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.08em;
+    color:var(--steel-dim);
+  }
+  footer .join{
+    font-family:'Anton', sans-serif;
+    font-size:22px;
+    color:var(--cream);
+    text-transform:uppercase;
+    letter-spacing:0.02em;
+    margin-bottom:10px;
+  }
+
+  @media (max-width:640px){
+    .spec-grid{grid-template-columns:1fr;}
+    .spec-cell{border-right:none; border-bottom:1px solid var(--line);}
+    .menu-list{grid-template-columns:1fr;}
+    .pay-card{grid-template-columns:1fr; text-align:left;}
+    .qr-box{margin:0 auto;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+  <div class="tread"></div>
+
+  <section class="hero">
+    <div class="eyebrow">Subaru &amp; JLR Staff Cookout</div>
+    <h1 class="title">Marino's<span>Barbeque Party</span></h1>
+    <p class="hero-sub">
+      One weekend, one grill, no appointments needed. Come eat, catch up,
+      and take a break from the showroom floor.
+    </p>
+    <div class="hero-hosts">Hosted by <b>Mike</b> &amp; <b>Matt</b></div>
+  </section>
+
+  <div class="tread"></div>
+
+  <div class="sticker-wrap">
+    <div class="sticker">
+      <div class="sticker-head">
+        <span class="label">Event Spec Sheet</span>
+        <span class="model">Marino's Fine Cars — Subaru &amp; JLR</span>
+      </div>
+      <div class="spec-grid">
+        <div class="spec-cell">
+          <div class="k">Date &amp; Time</div>
+          <div class="v">Friday, Jul 17<small>12:00 PM onward</small></div>
+        </div>
+        <div class="spec-cell">
+          <div class="k">Location</div>
+          <div class="v">Back lot<small>Behind Subaru &amp; JLR showrooms</small></div>
+        </div>
+        <div class="spec-cell">
+          <div class="k">Hosts</div>
+          <div class="v">Mike &amp; Matt<small>Marino's Fine Cars</small></div>
+        </div>
+      </div>
+
+      <div class="menu-block">
+        <div class="k">On the Grill</div>
+        <ul class="menu-list">
+          <li>Chicken burger</li>
+          <li>Beef burger</li>
+          <li>Veggie burger</li>
+          <li>Chicken drumsticks</li>
+          <li>Pasta</li>
+          <li>Salad</li>
+          <li>Soft drinks</li>
+        </ul>
+      </div>
+      <div class="menu-note">Menu subject to what's left on the grill after the first rush.</div>
+    </div>
+  </div>
+
+  <div class="pay-wrap">
+    <div class="pay-card">
+      <div class="pay-left">
+        <div class="k">Contribution</div>
+        <div class="pay-amount">$15</div>
+        <p>Helps cover the food and drinks for the day. Scan the code with your
+          banking app and send an Interac e-Transfer, or use the email below.</p>
+        <span class="email">mikecmanlangit@gmail.com</span>
+      </div>
+      <div class="qr-box">
+        <img src="qr.png" alt="QR code with Interac e-Transfer payment details">
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="join">Please feel free to join us.</div>
+    No RSVP required — just show up hungry.
+  </footer>
+
+</body>
+</html>
